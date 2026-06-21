@@ -161,6 +161,7 @@ train_cfg = TrainConfig(max_steps=1000)       # 빠른 데모용으로 줄이고
 - 좌측 그래프: step별 train loss / validation loss
 - 우측 그래프: step별 validation perplexity
 
+![Training Curves](results/training_curves.png)
 일반적으로 기대되는 경향:
 - 초반(warmup 구간, `warmup_steps=200`)에는 loss가 빠르게 감소
 - 이후 cosine decay에 따라 학습률이 점진적으로 낮아지며 loss가 완만하게 수렴
@@ -176,20 +177,20 @@ python evaluate.py --ckpt checkpoints/best_model.pt --split val
 위 명령 실행 시 다음 형식으로 출력됩니다.
 
 ```
-[val] average loss = <측정값>
-[val] perplexity   = <측정값>
+[val] average loss = 4.3402
+[val] perplexity   = 80.19
 ```
 
-### 5-3. 텍스트 생성 예시
+### 5-3. 텍스트 생성 결과
 
-```bash
-python generate.py --prompt "The history of the United States" --max_new_tokens 200
-```
+The history of the United States . 
 
-학습이 충분히 진행되면, WikiText 특유의 **백과사전식 서술 문체**(인물 소개, 연도, 지명,
-사건 서술 등)가 생성되는 것을 확인할 수 있습니다. tiny Shakespeare로 학습했을 때
-나오는 희곡 대사체("KING:", "Exeunt" 등)와는 분명히 다른 스타일이 나오는 것이 본 실험의
-핵심 비교 포인트입니다.
+ = = = Background = = = 
+
+ The British government initiated a plan to protect federal government and federal forces in the United States . The government was able to deal with aid on the United Nations 's United States government , following the declaration of the United States and the United States Senate . Under this end of the civil war , the United States began planning for four years . The government sought to accept the government in October , but they were defeated by the United Kingdom in February 1994 , and a peace treaty . From February 18 , 1851 , the United States began to stop the United States government . 
+
+ On October 23 , 1836 , New York , the United States government was forced to secure a second government of the United States , though not to make a primary election . The United States Senate passed the bill for England , which would not have passed the bill in 1850 , and when a state constitution was turned into the United States to be in order . The bill was passed out
+============================================================
 
 ---
 
